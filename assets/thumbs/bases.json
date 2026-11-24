@@ -55,6 +55,23 @@
     "trails": "walker.jpg",
     "frame_delay": "walker.jpg",
     "slit_scan": "walker.jpg",
-    "face_props": "beauty.jpg"
+    "face_props": "beauty.jpg",
+    "drop_shadow": "shadow-subject.png",
+    "long_shadow": "shadow-subject.png",
+    "dust_scratch_removal": "vintage-car.jpg",
+    "temporal_denoise": "city-night.jpg",
+    "light_wrap": "parrot-on-black.jpg",
+    "solarize": "sunset.jpg",
+    "threshold": "portrait.jpg",
+    "cartoon": "street-portrait.jpg",
+    "deband": "sunset.jpg",
+    "motion_tile": "tulips.jpg",
+    "cinematic_bars": "landscape.jpg",
+    "confetti": "city-night.jpg",
+    "embers": "city-night.jpg",
+    "fireflies": "mountains.jpg",
+    "dust_motes": "landscape.jpg",
+    "bubbles": "landscape.jpg",
+    "fog": "mountains.jpg"
   }
 }

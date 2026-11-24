@@ -1,0 +1,94 @@
+{
+  "id": "cinematic_bars",
+  "displayName": "Cinematic Bars",
+  "category": "impact",
+  "thumbnail": "thumbnail.webp",
+  "order": 1060,
+  "keywords": [
+    "letterbox",
+    "bars",
+    "cinematic",
+    "widescreen",
+    "pillarbox",
+    "aspect ratio",
+    "2.39",
+    "black bars",
+    "crop"
+  ],
+  "description": "Letterbox or pillarbox bars sized from the frame's own aspect ratio: a target wider than the frame gets top and bottom bars, a narrower one (such as 4:3) gets bars on the left and right. Keyframe Amount from 0 to 1 to slide the bars in and out; there is no automatic animation. Bars are drawn over the picture, nothing is cropped or scaled.",
+  "backend": "gpu",
+  "nextFeatures": [
+    "param:choice"
+  ],
+  "parameters": [
+    {
+      "identifier": "ratio",
+      "displayName": "Aspect Ratio",
+      "type": "choice",
+      "defaultValue": 0,
+      "options": [
+        "2.39:1",
+        "2.35:1",
+        "1.85:1",
+        "2:1",
+        "4:3",
+        "Custom"
+      ]
+    },
+    {
+      "identifier": "customRatio",
+      "displayName": "Custom Ratio",
+      "type": "float",
+      "defaultValue": 2.0,
+      "minValue": 0.5,
+      "maxValue": 4
+    },
+    {
+      "identifier": "amount",
+      "displayName": "Amount",
+      "type": "float",
+      "defaultValue": 1,
+      "minValue": 0,
+      "maxValue": 1
+    },
+    {
+      "identifier": "barColor",
+      "displayName": "Bar Color",
+      "type": "color",
+      "defaultValue": "#000000"
+    },
+    {
+      "identifier": "opacity",
+      "displayName": "Opacity",
+      "type": "float",
+      "defaultValue": 1,
+      "minValue": 0,
+      "maxValue": 1
+    },
+    {
+      "identifier": "softness",
+      "displayName": "Softness",
+      "type": "float",
+      "defaultValue": 0,
+      "minValue": 0,
+      "maxValue": 0.1
+    }
+  ],
+  "pipeline": {
+    "intermediateBuffers": [],
+    "passes": [
+      {
+        "passIndex": 0,
+        "fragmentShader": "main.frag",
+        "inputs": [
+          {
+            "type": "source_texture"
+          }
+        ],
+        "output": {
+          "type": "canvas"
+        }
+      }
+    ]
+  }
+}

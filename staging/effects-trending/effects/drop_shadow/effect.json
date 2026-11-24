@@ -1,0 +1,119 @@
+{
+  "id": "drop_shadow",
+  "displayName": "Drop Shadow",
+  "category": "artistic",
+  "keywords": [
+    "shadow",
+    "drop shadow",
+    "depth",
+    "float",
+    "cutout",
+    "text",
+    "sticker",
+    "outline",
+    "layer style"
+  ],
+  "thumbnail": "thumbnail.webp",
+  "order": 540,
+  "description": "Casts a soft shadow behind the clip from its transparency, so it works best on cut-outs, text, stickers and keyed or masked footage; a clip that fills the whole frame casts a rectangular shadow. The clip's frame grows by 30% on every side to make room, so the shadow can fall outside it. Distance, Blur and Spread are percentages of the clip's shorter side. Spread grows (or, negative, shrinks) the shadow's silhouette and is approximated through the blur, so very thin shapes shrink faster than they should. Distance is limited to 15% and Blur to 10% so the shadow always fits the margin. Shadow only hides the clip and keeps just the shadow, useful with masks.",
+  "backend": "gpu",
+  "padding": 0.3,
+  "nextFeatures": [
+    "layout:padding",
+    "buffer:float"
+  ],
+  "parameters": [
+    {
+      "identifier": "offsetDistance",
+      "displayName": "Distance",
+      "type": "float",
+      "minValue": 0,
+      "maxValue": 15,
+      "defaultValue": 4
+    },
+    {
+      "identifier": "angle",
+      "displayName": "Angle (0 right, 90 down)",
+      "type": "float",
+      "minValue": -180,
+      "maxValue": 180,
+      "defaultValue": 45
+    },
+    {
+      "identifier": "blur",
+      "displayName": "Blur",
+      "type": "float",
+      "minValue": 0,
+      "maxValue": 10,
+      "defaultValue": 3
+    },
+    {
+      "identifier": "spread",
+      "displayName": "Spread / choke",
+      "type": "float",
+      "minValue": -5,
+      "maxValue": 5,
+      "defaultValue": 0
+    },
+    {
+      "identifier": "shadowColor",
+      "displayName": "Colour",
+      "type": "color",
+      "defaultValue": "#000000"
+    },
+    {
+      "identifier": "opacity",
+      "displayName": "Opacity",
+      "type": "float",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 0.6
+    },
+    {
+      "identifier": "shadowOnly",
+      "displayName": "Shadow only",
+      "type": "bool",
+      "defaultValue": 0
+    }
+  ],
+  "pipeline": {
+    "intermediateBuffers": [
+      {
+        "id": "h",
+        "scale": 1.0,
+        "format": "rgba16f"
+      }
+    ],
+    "passes": [
+      {
+        "passIndex": 0,
+        "fragmentShader": "blur_h.frag",
+        "inputs": [
+          {
+            "type": "source_texture"
+          }
+        ],
+        "output": {
+          "type": "buffer",
+          "id": "h"
+        }
+      },
+      {
+        "passIndex": 1,
+        "fragmentShader": "composite.frag",
+        "inputs": [
+          {
+            "type": "buffer",
+            "id": "h"
+          },
+          {
+            "type": "source_texture"
+          }
+        ],
+        "output": {
+          "type": "canvas"
+        }
+      }
+    ]
+  }
+}

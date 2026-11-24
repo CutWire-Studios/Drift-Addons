@@ -1,0 +1,128 @@
+{
+  "id": "fireflies",
+  "displayName": "Fireflies",
+  "category": "dreamy",
+  "keywords": [
+    "fireflies",
+    "glow",
+    "lightning bugs",
+    "night",
+    "magic",
+    "wander",
+    "blink",
+    "pulse",
+    "particles",
+    "overlay",
+    "fairy",
+    "dreamy"
+  ],
+  "thumbnail": "thumbnail.webp",
+  "order": 1020,
+  "description": "Soft glowing fireflies that wander on slow looping paths and blink on and off, in three depth layers. Procedural and stateless, so scrubbing and export match. Additive by default.",
+  "nextFeatures": [
+    "param:seed",
+    "param:choice"
+  ],
+  "parameters": [
+    {
+      "identifier": "seed",
+      "displayName": "Seed",
+      "type": "seed",
+      "group": "Pattern",
+      "minValue": 0,
+      "maxValue": 1000,
+      "defaultValue": 7
+    },
+    {
+      "identifier": "amount",
+      "displayName": "Amount",
+      "type": "float",
+      "group": "Pattern",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 0.5
+    },
+    {
+      "identifier": "size",
+      "displayName": "Size",
+      "type": "float",
+      "group": "Pattern",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 0.5
+    },
+    {
+      "identifier": "speed",
+      "displayName": "Wander speed",
+      "type": "float",
+      "group": "Motion",
+      "minValue": 0,
+      "maxValue": 3,
+      "defaultValue": 0.5
+    },
+    {
+      "identifier": "blink",
+      "displayName": "Blink depth",
+      "type": "float",
+      "group": "Motion",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 0.8
+    },
+    {
+      "identifier": "glow",
+      "displayName": "Glow",
+      "type": "float",
+      "group": "Look",
+      "minValue": 0,
+      "maxValue": 1.5,
+      "defaultValue": 0.8
+    },
+    {
+      "identifier": "color",
+      "displayName": "Glow colour",
+      "type": "color",
+      "group": "Look",
+      "defaultValue": "#d8ff5a"
+    },
+    {
+      "identifier": "blend",
+      "displayName": "Blend",
+      "type": "choice",
+      "group": "Composite",
+      "options": [
+        "Normal",
+        "Screen",
+        "Add"
+      ],
+      "defaultValue": 2
+    },
+    {
+      "identifier": "opacity",
+      "displayName": "Opacity",
+      "type": "float",
+      "group": "Composite",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 1
+    }
+  ],
+  "backend": "gpu",
+  "pipeline": {
+    "intermediateBuffers": [],
+    "passes": [
+      {
+        "passIndex": 0,
+        "fragmentShader": "main.frag",
+        "inputs": [
+          {
+            "type": "source_texture"
+          }
+        ],
+        "output": {
+          "type": "canvas"
+        }
+      }
+    ]
+  }
+}

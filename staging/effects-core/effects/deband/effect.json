@@ -1,0 +1,85 @@
+{
+  "id": "deband",
+  "displayName": "Deband / Dither",
+  "category": "fix",
+  "thumbnail": "thumbnail.webp",
+  "order": 1030,
+  "keywords": [
+    "deband",
+    "banding",
+    "dither",
+    "gradient",
+    "posterize fix",
+    "noise",
+    "sky",
+    "blocking",
+    "grain"
+  ],
+  "description": "Hides banding in smooth gradients such as skies and fades. Taps within a radius that stay close in colour are averaged, so real edges are kept, and a triangular-PDF dither is added only where the area is flat. Static grain keeps the pattern fixed; animated grain changes it every frame. Radius is in output pixels.",
+  "backend": "gpu",
+  "parameters": [
+    {
+      "identifier": "threshold",
+      "displayName": "Threshold",
+      "type": "float",
+      "defaultValue": 0.02,
+      "minValue": 0.002,
+      "maxValue": 0.1
+    },
+    {
+      "identifier": "radius",
+      "displayName": "Radius",
+      "type": "float",
+      "defaultValue": 8,
+      "minValue": 1,
+      "maxValue": 32
+    },
+    {
+      "identifier": "blurAmount",
+      "displayName": "Deband Blur",
+      "type": "float",
+      "defaultValue": 1,
+      "minValue": 0,
+      "maxValue": 1
+    },
+    {
+      "identifier": "strength",
+      "displayName": "Dither Strength",
+      "type": "float",
+      "defaultValue": 1,
+      "minValue": 0,
+      "maxValue": 6
+    },
+    {
+      "identifier": "grainSize",
+      "displayName": "Grain Size",
+      "type": "float",
+      "defaultValue": 1,
+      "minValue": 1,
+      "maxValue": 4
+    },
+    {
+      "identifier": "animate",
+      "displayName": "Animate Grain",
+      "type": "bool",
+      "defaultValue": 1
+    }
+  ],
+  "pipeline": {
+    "intermediateBuffers": [],
+    "passes": [
+      {
+        "passIndex": 0,
+        "fragmentShader": "main.frag",
+        "inputs": [
+          {
+            "type": "source_texture"
+          }
+        ],
+        "output": {
+          "type": "canvas"
+        }
+      }
+    ]
+  }
+}

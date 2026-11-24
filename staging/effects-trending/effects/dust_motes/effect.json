@@ -1,0 +1,155 @@
+{
+  "id": "dust_motes",
+  "displayName": "Dust motes",
+  "category": "dreamy",
+  "keywords": [
+    "dust",
+    "motes",
+    "bokeh",
+    "particles",
+    "floating",
+    "specks",
+    "light beam",
+    "sunbeam",
+    "atmosphere",
+    "dreamy",
+    "cinematic",
+    "overlay"
+  ],
+  "thumbnail": "thumbnail.webp",
+  "order": 1030,
+  "description": "Slowly drifting specks of dust, from crisp distant motes to large soft bokeh discs up close, brightest inside an optional light beam. Procedural and stateless, so scrubbing and export match. Screen blend by default.",
+  "nextFeatures": [
+    "param:seed",
+    "param:choice"
+  ],
+  "parameters": [
+    {
+      "identifier": "seed",
+      "displayName": "Seed",
+      "type": "seed",
+      "group": "Pattern",
+      "minValue": 0,
+      "maxValue": 1000,
+      "defaultValue": 7
+    },
+    {
+      "identifier": "amount",
+      "displayName": "Amount",
+      "type": "float",
+      "group": "Pattern",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 0.5
+    },
+    {
+      "identifier": "size",
+      "displayName": "Size",
+      "type": "float",
+      "group": "Pattern",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 0.5
+    },
+    {
+      "identifier": "softness",
+      "displayName": "Softness",
+      "type": "float",
+      "group": "Pattern",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 0.6
+    },
+    {
+      "identifier": "speed",
+      "displayName": "Drift speed",
+      "type": "float",
+      "group": "Motion",
+      "minValue": 0,
+      "maxValue": 3,
+      "defaultValue": 0.4
+    },
+    {
+      "identifier": "direction",
+      "displayName": "Drift direction",
+      "type": "float",
+      "group": "Motion",
+      "minValue": -180,
+      "maxValue": 180,
+      "defaultValue": 35
+    },
+    {
+      "identifier": "brightness",
+      "displayName": "Brightness",
+      "type": "float",
+      "group": "Light",
+      "minValue": 0,
+      "maxValue": 2,
+      "defaultValue": 0.8
+    },
+    {
+      "identifier": "beam",
+      "displayName": "Light beam",
+      "type": "float",
+      "group": "Light",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 0.5
+    },
+    {
+      "identifier": "lightAngle",
+      "displayName": "Beam angle",
+      "type": "float",
+      "group": "Light",
+      "minValue": -180,
+      "maxValue": 180,
+      "defaultValue": 45
+    },
+    {
+      "identifier": "color",
+      "displayName": "Tint",
+      "type": "color",
+      "group": "Light",
+      "defaultValue": "#fff1d6"
+    },
+    {
+      "identifier": "blend",
+      "displayName": "Blend",
+      "type": "choice",
+      "group": "Composite",
+      "options": [
+        "Normal",
+        "Screen",
+        "Add"
+      ],
+      "defaultValue": 1
+    },
+    {
+      "identifier": "opacity",
+      "displayName": "Opacity",
+      "type": "float",
+      "group": "Composite",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 1
+    }
+  ],
+  "backend": "gpu",
+  "pipeline": {
+    "intermediateBuffers": [],
+    "passes": [
+      {
+        "passIndex": 0,
+        "fragmentShader": "main.frag",
+        "inputs": [
+          {
+            "type": "source_texture"
+          }
+        ],
+        "output": {
+          "type": "canvas"
+        }
+      }
+    ]
+  }
+}

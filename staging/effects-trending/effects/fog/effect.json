@@ -1,0 +1,151 @@
+{
+  "id": "fog",
+  "displayName": "Fog",
+  "category": "dreamy",
+  "keywords": [
+    "fog",
+    "mist",
+    "haze",
+    "smoke",
+    "atmosphere",
+    "clouds",
+    "fbm",
+    "drifting",
+    "foggy",
+    "moody",
+    "spooky",
+    "overlay"
+  ],
+  "thumbnail": "thumbnail.webp",
+  "order": 1050,
+  "description": "Drifting procedural fog built from two domain-warped noise layers moving at different speeds, gathered toward one side of the frame with a soft edge. It is a flat overlay with no depth, so it does not sit behind the subject.",
+  "nextFeatures": [
+    "param:seed",
+    "param:choice"
+  ],
+  "parameters": [
+    {
+      "identifier": "seed",
+      "displayName": "Seed",
+      "type": "seed",
+      "group": "Pattern",
+      "minValue": 0,
+      "maxValue": 1000,
+      "defaultValue": 7
+    },
+    {
+      "identifier": "density",
+      "displayName": "Density",
+      "type": "float",
+      "group": "Fog",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 0.55
+    },
+    {
+      "identifier": "scale",
+      "displayName": "Scale",
+      "type": "float",
+      "group": "Fog",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 0.5
+    },
+    {
+      "identifier": "speed",
+      "displayName": "Speed",
+      "type": "float",
+      "group": "Motion",
+      "minValue": 0,
+      "maxValue": 2,
+      "defaultValue": 0.3
+    },
+    {
+      "identifier": "direction",
+      "displayName": "Drift direction",
+      "type": "float",
+      "group": "Motion",
+      "minValue": -180,
+      "maxValue": 180,
+      "defaultValue": 0
+    },
+    {
+      "identifier": "origin",
+      "displayName": "Gathers at",
+      "type": "choice",
+      "group": "Fog",
+      "options": [
+        "Bottom",
+        "Top",
+        "Left",
+        "Right",
+        "Everywhere"
+      ],
+      "defaultValue": 0
+    },
+    {
+      "identifier": "height",
+      "displayName": "Height",
+      "type": "float",
+      "group": "Fog",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 0.5
+    },
+    {
+      "identifier": "softness",
+      "displayName": "Edge softness",
+      "type": "float",
+      "group": "Fog",
+      "minValue": 0.02,
+      "maxValue": 1,
+      "defaultValue": 0.4
+    },
+    {
+      "identifier": "color",
+      "displayName": "Colour",
+      "type": "color",
+      "group": "Look",
+      "defaultValue": "#dfe6ee"
+    },
+    {
+      "identifier": "blend",
+      "displayName": "Blend",
+      "type": "choice",
+      "group": "Composite",
+      "options": [
+        "Normal",
+        "Screen",
+        "Add"
+      ],
+      "defaultValue": 0
+    },
+    {
+      "identifier": "opacity",
+      "displayName": "Opacity",
+      "type": "float",
+      "group": "Composite",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 0.8
+    }
+  ],
+  "backend": "gpu",
+  "pipeline": {
+    "intermediateBuffers": [],
+    "passes": [
+      {
+        "passIndex": 0,
+        "fragmentShader": "main.frag",
+        "inputs": [
+          {
+            "type": "source_texture"
+          }
+        ],
+        "output": {
+          "type": "canvas"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "id": "cartoon",
+  "displayName": "Cartoon",
+  "category": "artistic",
+  "thumbnail": "thumbnail.webp",
+  "order": 1050,
+  "keywords": [
+    "cartoon",
+    "cel shade",
+    "toon",
+    "comic",
+    "outline",
+    "posterize",
+    "anime",
+    "ink",
+    "paint"
+  ],
+  "description": "Cel-shaded look in three passes: an edge-preserving 5x5 smoothing, quantisation of brightness into flat bands with soft steps while hue and chroma are kept, and ink lines from a Sobel filter on brightness and colour difference. Lines are single-frame (no temporal smoothing) so fine texture can shimmer; raise Smoothing or Line Threshold to calm it.",
+  "backend": "gpu",
+  "nextFeatures": [
+    "param:int"
+  ],
+  "parameters": [
+    {
+      "identifier": "smoothing",
+      "displayName": "Smoothing",
+      "type": "float",
+      "defaultValue": 0.15,
+      "minValue": 0.02,
+      "maxValue": 0.6,
+      "group": "Shading"
+    },
+    {
+      "identifier": "spread",
+      "displayName": "Smoothing Spread",
+      "type": "float",
+      "defaultValue": 1.5,
+      "minValue": 1,
+      "maxValue": 4,
+      "group": "Shading"
+    },
+    {
+      "identifier": "levels",
+      "displayName": "Levels",
+      "type": "int",
+      "defaultValue": 5,
+      "minValue": 2,
+      "maxValue": 16,
+      "group": "Shading"
+    },
+    {
+      "identifier": "bandSoftness",
+      "displayName": "Band Softness",
+      "type": "float",
+      "defaultValue": 0.3,
+      "minValue": 0,
+      "maxValue": 1,
+      "group": "Shading"
+    },
+    {
+      "identifier": "saturation",
+      "displayName": "Saturation",
+      "type": "float",
+      "defaultValue": 1.25,
+      "minValue": 0,
+      "maxValue": 2.5,
+      "group": "Color"
+    },
+    {
+      "identifier": "lineStrength",
+      "displayName": "Line Strength",
+      "type": "float",
+      "defaultValue": 0.85,
+      "minValue": 0,
+      "maxValue": 1,
+      "group": "Lines"
+    },
+    {
+      "identifier": "lineThickness",
+      "displayName": "Line Thickness",
+      "type": "float",
+      "defaultValue": 1.5,
+      "minValue": 0.5,
+      "maxValue": 5,
+      "group": "Lines"
+    },
+    {
+      "identifier": "lineThreshold",
+      "displayName": "Line Threshold",
+      "type": "float",
+      "defaultValue": 0.08,
+      "minValue": 0,
+      "maxValue": 0.5,
+      "group": "Lines"
+    },
+    {
+      "identifier": "colorEdges",
+      "displayName": "Color Edges",
+      "type": "float",
+      "defaultValue": 0.5,
+      "minValue": 0,
+      "maxValue": 1,
+      "group": "Lines"
+    },
+    {
+      "identifier": "lineColor",
+      "displayName": "Line Color",
+      "type": "color",
+      "defaultValue": "#000000",
+      "group": "Lines"
+    }
+  ],
+  "pipeline": {
+    "intermediateBuffers": [
+      {
+        "id": "smooth",
+        "scale": 1.0
+      },
+      {
+        "id": "edges",
+        "scale": 1.0
+      }
+    ],
+    "passes": [
+      {
+        "passIndex": 0,
+        "fragmentShader": "smooth.frag",
+        "inputs": [
+          {
+            "type": "source_texture"
+          }
+        ],
+        "output": {
+          "type": "buffer",
+          "id": "smooth"
+        }
+      },
+      {
+        "passIndex": 1,
+        "fragmentShader": "edges.frag",
+        "inputs": [
+          {
+            "type": "buffer",
+            "id": "smooth"
+          }
+        ],
+        "output": {
+          "type": "buffer",
+          "id": "edges"
+        }
+      },
+      {
+        "passIndex": 2,
+        "fragmentShader": "main.frag",
+        "inputs": [
+          {
+            "type": "buffer",
+            "id": "smooth"
+          },
+          {
+            "type": "buffer",
+            "id": "edges"
+          }
+        ],
+        "output": {
+          "type": "canvas"
+        }
+      }
+    ]
+  }
+}

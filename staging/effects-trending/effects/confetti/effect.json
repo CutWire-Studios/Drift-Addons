@@ -1,0 +1,138 @@
+{
+  "id": "confetti",
+  "displayName": "Confetti",
+  "category": "dreamy",
+  "keywords": [
+    "confetti",
+    "party",
+    "celebration",
+    "falling",
+    "paper",
+    "streamers",
+    "birthday",
+    "fall",
+    "particles",
+    "overlay",
+    "colorful"
+  ],
+  "thumbnail": "thumbnail.webp",
+  "order": 1000,
+  "description": "Procedural fluttering confetti in three depth layers, each piece a tumbling rectangle with its own hue. Stateless and hash-based, so it scrubs and exports identically. Pieces are drawn over the picture; they are not occluded by the subject.",
+  "nextFeatures": [
+    "param:seed",
+    "param:choice"
+  ],
+  "parameters": [
+    {
+      "identifier": "seed",
+      "displayName": "Seed",
+      "type": "seed",
+      "group": "Pattern",
+      "minValue": 0,
+      "maxValue": 1000,
+      "defaultValue": 7
+    },
+    {
+      "identifier": "amount",
+      "displayName": "Amount",
+      "type": "float",
+      "group": "Pattern",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 0.5
+    },
+    {
+      "identifier": "size",
+      "displayName": "Size",
+      "type": "float",
+      "group": "Pattern",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 0.5
+    },
+    {
+      "identifier": "speed",
+      "displayName": "Fall speed",
+      "type": "float",
+      "group": "Motion",
+      "minValue": 0,
+      "maxValue": 3,
+      "defaultValue": 0.6
+    },
+    {
+      "identifier": "flutter",
+      "displayName": "Flutter",
+      "type": "float",
+      "group": "Motion",
+      "minValue": 0,
+      "maxValue": 2,
+      "defaultValue": 0.6
+    },
+    {
+      "identifier": "hueShift",
+      "displayName": "Hue shift",
+      "type": "float",
+      "group": "Colour",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 0
+    },
+    {
+      "identifier": "saturation",
+      "displayName": "Saturation",
+      "type": "float",
+      "group": "Colour",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 0.85
+    },
+    {
+      "identifier": "brightness",
+      "displayName": "Brightness",
+      "type": "float",
+      "group": "Colour",
+      "minValue": 0.3,
+      "maxValue": 1.3,
+      "defaultValue": 1
+    },
+    {
+      "identifier": "blend",
+      "displayName": "Blend",
+      "type": "choice",
+      "group": "Composite",
+      "options": [
+        "Normal",
+        "Screen",
+        "Add"
+      ],
+      "defaultValue": 0
+    },
+    {
+      "identifier": "opacity",
+      "displayName": "Opacity",
+      "type": "float",
+      "group": "Composite",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 1
+    }
+  ],
+  "backend": "gpu",
+  "pipeline": {
+    "intermediateBuffers": [],
+    "passes": [
+      {
+        "passIndex": 0,
+        "fragmentShader": "main.frag",
+        "inputs": [
+          {
+            "type": "source_texture"
+          }
+        ],
+        "output": {
+          "type": "canvas"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "id": "solarize",
+  "displayName": "Solarize",
+  "category": "retro",
+  "thumbnail": "thumbnail.webp",
+  "order": 1010,
+  "keywords": [
+    "solarize",
+    "sabattier",
+    "invert",
+    "darkroom",
+    "film",
+    "negative",
+    "fold"
+  ],
+  "description": "Classic Sabattier darkroom look: tones above (or below) a threshold are inverted, either per colour channel or on luminance alone, with a soft transition and an optional tint on the inverted part. Alpha is preserved.",
+  "backend": "gpu",
+  "nextFeatures": [
+    "param:choice"
+  ],
+  "parameters": [
+    {
+      "identifier": "mode",
+      "displayName": "Mode",
+      "type": "choice",
+      "defaultValue": 0,
+      "options": [
+        "RGB channels",
+        "Luminance"
+      ]
+    },
+    {
+      "identifier": "side",
+      "displayName": "Invert",
+      "type": "choice",
+      "defaultValue": 0,
+      "options": [
+        "Above threshold",
+        "Below threshold"
+      ]
+    },
+    {
+      "identifier": "threshold",
+      "displayName": "Threshold",
+      "type": "float",
+      "defaultValue": 0.5,
+      "minValue": 0,
+      "maxValue": 1
+    },
+    {
+      "identifier": "softness",
+      "displayName": "Softness",
+      "type": "float",
+      "defaultValue": 0.05,
+      "minValue": 0,
+      "maxValue": 0.5
+    },
+    {
+      "identifier": "amount",
+      "displayName": "Amount",
+      "type": "float",
+      "defaultValue": 1,
+      "minValue": 0,
+      "maxValue": 1
+    },
+    {
+      "identifier": "tintColor",
+      "displayName": "Inverted Tint",
+      "type": "color",
+      "defaultValue": "#ffffff"
+    }
+  ],
+  "pipeline": {
+    "intermediateBuffers": [],
+    "passes": [
+      {
+        "passIndex": 0,
+        "fragmentShader": "main.frag",
+        "inputs": [
+          {
+            "type": "source_texture"
+          }
+        ],
+        "output": {
+          "type": "canvas"
+        }
+      }
+    ]
+  }
+}

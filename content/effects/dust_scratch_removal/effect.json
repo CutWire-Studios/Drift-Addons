@@ -1,0 +1,146 @@
+{
+  "id": "dust_scratch_removal",
+  "displayName": "Dust and Scratch Removal",
+  "category": "fix",
+  "keywords": [
+    "dust",
+    "scratch",
+    "scratches",
+    "specks",
+    "film",
+    "clean",
+    "restore",
+    "spots",
+    "dirt",
+    "hair",
+    "remove"
+  ],
+  "thumbnail": "thumbnail.webp",
+  "order": 96,
+  "description": "Removes film dust, specks and vertical scratches by comparing every pixel with the same pixel in the footage's own neighbouring frames (two before and two after where available) and replacing it with their median where it stands out in one frame only. Isolated blobs up to Max speck size pixels across are replaced; larger areas that differ, such as moving objects, are left alone. Specks and scratches also accepts narrow vertical lines of any length. Footage whose rate matches the timeline has one neighbour on each side, so the median is of three frames; footage at twice the timeline rate or more uses five. Frames with fewer than two neighbours (the ends of a clip, and frames while scrubbing) are shown unchanged. A speck that lasts more than one frame, or a fast thin object, can be mistaken for dirt: lower Max speck size or raise Threshold. Place it first in the effect list: it compares the clip's own frames, so effects above it are not seen in the neighbours.",
+  "backend": "gpu",
+  "historyUnits": "source",
+  "historyExact": 2,
+  "future": 2,
+  "nextFeatures": [
+    "history:exact",
+    "history:future",
+    "history:source-units",
+    "param:int"
+  ],
+  "parameters": [
+    {
+      "identifier": "mode",
+      "displayName": "Remove",
+      "type": "choice",
+      "options": [
+        "Specks",
+        "Specks and scratches"
+      ],
+      "defaultValue": 0
+    },
+    {
+      "identifier": "threshold",
+      "displayName": "Threshold",
+      "type": "float",
+      "minValue": 0.02,
+      "maxValue": 0.6,
+      "defaultValue": 0.15
+    },
+    {
+      "identifier": "softness",
+      "displayName": "Softness",
+      "type": "float",
+      "minValue": 0,
+      "maxValue": 0.3,
+      "defaultValue": 0.06
+    },
+    {
+      "identifier": "maxSize",
+      "displayName": "Max speck size (px)",
+      "type": "int",
+      "minValue": 1,
+      "maxValue": 8,
+      "defaultValue": 3
+    },
+    {
+      "identifier": "grow",
+      "displayName": "Grow mask (px)",
+      "type": "int",
+      "minValue": 0,
+      "maxValue": 3,
+      "defaultValue": 1
+    },
+    {
+      "identifier": "amount",
+      "displayName": "Amount",
+      "type": "float",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 1
+    },
+    {
+      "identifier": "showMask",
+      "displayName": "Show mask",
+      "type": "bool",
+      "defaultValue": 0
+    }
+  ],
+  "pipeline": {
+    "intermediateBuffers": [
+      {
+        "id": "raw",
+        "scale": 1.0
+      },
+      {
+        "id": "gated",
+        "scale": 1.0
+      }
+    ],
+    "passes": [
+      {
+        "passIndex": 0,
+        "fragmentShader": "median.frag",
+        "inputs": [
+          {
+            "type": "source_texture"
+          }
+        ],
+        "output": {
+          "type": "buffer",
+          "id": "raw"
+        }
+      },
+      {
+        "passIndex": 1,
+        "fragmentShader": "gate.frag",
+        "inputs": [
+          {
+            "type": "buffer",
+            "id": "raw"
+          }
+        ],
+        "output": {
+          "type": "buffer",
+          "id": "gated"
+        }
+      },
+      {
+        "passIndex": 2,
+        "fragmentShader": "composite.frag",
+        "inputs": [
+          {
+            "type": "buffer",
+            "id": "gated"
+          },
+          {
+            "type": "source_texture"
+          }
+        ],
+        "output": {
+          "type": "canvas"
+        }
+      }
+    ]
+  }
+}

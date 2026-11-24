@@ -159,9 +159,9 @@ def _ensure_content_packages() -> None:
         subprocess.run([sys.executable, str(HERE / "generate-content-packages.py")], check=True)
 
 
-def _merge_content_packages(staged_root: Path, kind: str) -> int:
-    """Copy addon-local packages from content/<kind>/ into a staged core tree."""
-    source = CONTENT / kind
+def _merge_content_packages(staged_root: Path, kind: str, source: Path | None = None) -> int:
+    """Copy addon-local packages from content/<kind>/ (or `source`) into a staged tree."""
+    source = source or CONTENT / kind
     if not source.is_dir():
         return 0
     manifest = f"{kind[:-1]}.json"
@@ -206,6 +206,7 @@ def stage_effects_trending(effects_dir: Path, templates_dir: Path) -> Path:
     target = _reset("effects-trending")
     stage_packages_allowlist("effects-trending", "effects", "effect.json", effects_dir,
                              TRENDING_EFFECT_IDS)
+    _merge_content_packages(target, "effects", CONTENT / "effects-trending")
     template_count = 0
     for package in sorted(templates_dir.iterdir()):
         if package.is_dir() and (package / "template.json").is_file():

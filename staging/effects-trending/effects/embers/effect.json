@@ -1,0 +1,137 @@
+{
+  "id": "embers",
+  "displayName": "Embers",
+  "category": "dreamy",
+  "keywords": [
+    "embers",
+    "sparks",
+    "fire",
+    "ash",
+    "glow",
+    "rising",
+    "campfire",
+    "burning",
+    "heat",
+    "particles",
+    "overlay",
+    "warm"
+  ],
+  "thumbnail": "thumbnail.webp",
+  "order": 1010,
+  "description": "Glowing embers and sparks that rise, drift sideways and flicker, each cooling and fading over its short life before another is born. Procedural and stateless, so scrubbing and export match. Additive by default.",
+  "nextFeatures": [
+    "param:seed",
+    "param:choice"
+  ],
+  "parameters": [
+    {
+      "identifier": "seed",
+      "displayName": "Seed",
+      "type": "seed",
+      "group": "Pattern",
+      "minValue": 0,
+      "maxValue": 1000,
+      "defaultValue": 7
+    },
+    {
+      "identifier": "amount",
+      "displayName": "Amount",
+      "type": "float",
+      "group": "Pattern",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 0.5
+    },
+    {
+      "identifier": "size",
+      "displayName": "Size",
+      "type": "float",
+      "group": "Pattern",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 0.5
+    },
+    {
+      "identifier": "speed",
+      "displayName": "Rise speed",
+      "type": "float",
+      "group": "Motion",
+      "minValue": 0,
+      "maxValue": 3,
+      "defaultValue": 0.7
+    },
+    {
+      "identifier": "wind",
+      "displayName": "Wind",
+      "type": "float",
+      "group": "Motion",
+      "minValue": -1,
+      "maxValue": 1,
+      "defaultValue": 0.2
+    },
+    {
+      "identifier": "flicker",
+      "displayName": "Flicker",
+      "type": "float",
+      "group": "Look",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 0.6
+    },
+    {
+      "identifier": "glow",
+      "displayName": "Glow",
+      "type": "float",
+      "group": "Look",
+      "minValue": 0,
+      "maxValue": 1.5,
+      "defaultValue": 0.6
+    },
+    {
+      "identifier": "color",
+      "displayName": "Ember colour",
+      "type": "color",
+      "group": "Look",
+      "defaultValue": "#ff7a1f"
+    },
+    {
+      "identifier": "blend",
+      "displayName": "Blend",
+      "type": "choice",
+      "group": "Composite",
+      "options": [
+        "Normal",
+        "Screen",
+        "Add"
+      ],
+      "defaultValue": 2
+    },
+    {
+      "identifier": "opacity",
+      "displayName": "Opacity",
+      "type": "float",
+      "group": "Composite",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 1
+    }
+  ],
+  "backend": "gpu",
+  "pipeline": {
+    "intermediateBuffers": [],
+    "passes": [
+      {
+        "passIndex": 0,
+        "fragmentShader": "main.frag",
+        "inputs": [
+          {
+            "type": "source_texture"
+          }
+        ],
+        "output": {
+          "type": "canvas"
+        }
+      }
+    ]
+  }
+}

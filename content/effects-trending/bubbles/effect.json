@@ -1,0 +1,128 @@
+{
+  "id": "bubbles",
+  "displayName": "Bubbles",
+  "category": "dreamy",
+  "keywords": [
+    "bubbles",
+    "soap",
+    "underwater",
+    "rising",
+    "water",
+    "float",
+    "sphere",
+    "bubble",
+    "particles",
+    "overlay",
+    "iridescent",
+    "dreamy"
+  ],
+  "thumbnail": "thumbnail.webp",
+  "order": 1040,
+  "description": "Translucent bubbles that rise and wobble, with a bright rim, specular highlights and optional iridescence, in three depth layers. They do not refract the picture behind them. Procedural and stateless, so scrubbing and export match.",
+  "nextFeatures": [
+    "param:seed",
+    "param:choice"
+  ],
+  "parameters": [
+    {
+      "identifier": "seed",
+      "displayName": "Seed",
+      "type": "seed",
+      "group": "Pattern",
+      "minValue": 0,
+      "maxValue": 1000,
+      "defaultValue": 7
+    },
+    {
+      "identifier": "amount",
+      "displayName": "Amount",
+      "type": "float",
+      "group": "Pattern",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 0.5
+    },
+    {
+      "identifier": "size",
+      "displayName": "Size",
+      "type": "float",
+      "group": "Pattern",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 0.5
+    },
+    {
+      "identifier": "speed",
+      "displayName": "Rise speed",
+      "type": "float",
+      "group": "Motion",
+      "minValue": 0,
+      "maxValue": 3,
+      "defaultValue": 0.5
+    },
+    {
+      "identifier": "wobble",
+      "displayName": "Wobble",
+      "type": "float",
+      "group": "Motion",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 0.6
+    },
+    {
+      "identifier": "tint",
+      "displayName": "Tint",
+      "type": "color",
+      "group": "Look",
+      "defaultValue": "#d6f0ff"
+    },
+    {
+      "identifier": "iridescence",
+      "displayName": "Iridescence",
+      "type": "float",
+      "group": "Look",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 0.5
+    },
+    {
+      "identifier": "blend",
+      "displayName": "Blend",
+      "type": "choice",
+      "group": "Composite",
+      "options": [
+        "Normal",
+        "Screen",
+        "Add"
+      ],
+      "defaultValue": 1
+    },
+    {
+      "identifier": "opacity",
+      "displayName": "Opacity",
+      "type": "float",
+      "group": "Composite",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 1
+    }
+  ],
+  "backend": "gpu",
+  "pipeline": {
+    "intermediateBuffers": [],
+    "passes": [
+      {
+        "passIndex": 0,
+        "fragmentShader": "main.frag",
+        "inputs": [
+          {
+            "type": "source_texture"
+          }
+        ],
+        "output": {
+          "type": "canvas"
+        }
+      }
+    ]
+  }
+}

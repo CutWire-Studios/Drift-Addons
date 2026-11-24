@@ -1,0 +1,126 @@
+{
+  "id": "temporal_denoise",
+  "displayName": "Temporal Denoise",
+  "category": "fix",
+  "keywords": [
+    "denoise",
+    "noise",
+    "grain",
+    "clean",
+    "low light",
+    "temporal",
+    "reduce noise",
+    "noisy footage"
+  ],
+  "thumbnail": "thumbnail.webp",
+  "order": 97,
+  "description": "Reduces noise by averaging each pixel with the same spot in the footage's earlier frames. A 3x3 block comparison decides how much each earlier frame counts, so anything that moved is left sharp instead of ghosting; the optional motion search follows small movements by up to 1 or 2 pixels per frame before comparing. A light bilateral filter can then smooth what the earlier frames could not. It uses only the footage's own earlier frames, as many as one timeline frame spans: footage that matches the timeline's rate has just one, so the temporal part is gentle there and strongest on footage shot at twice the timeline's rate or more. The first frame of a clip and frames while scrubbing have nothing earlier and get only the spatial filter. Place it first in the effect list: it compares the clip's own frames, so effects above it are not seen in the earlier ones.",
+  "backend": "gpu",
+  "historyUnits": "source",
+  "historyExact": 4,
+  "nextFeatures": [
+    "history:exact",
+    "history:source-units",
+    "param:int"
+  ],
+  "parameters": [
+    {
+      "identifier": "strength",
+      "displayName": "Luma strength",
+      "type": "float",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 0.85
+    },
+    {
+      "identifier": "chromaStrength",
+      "displayName": "Chroma strength",
+      "type": "float",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 1
+    },
+    {
+      "identifier": "radius",
+      "displayName": "Frames",
+      "type": "int",
+      "minValue": 1,
+      "maxValue": 4,
+      "defaultValue": 3
+    },
+    {
+      "identifier": "motionThreshold",
+      "displayName": "Motion threshold",
+      "type": "float",
+      "minValue": 0.01,
+      "maxValue": 0.3,
+      "defaultValue": 0.06
+    },
+    {
+      "identifier": "search",
+      "displayName": "Motion search",
+      "type": "choice",
+      "options": [
+        "Off",
+        "1 px",
+        "2 px"
+      ],
+      "defaultValue": 1
+    },
+    {
+      "identifier": "spatialStrength",
+      "displayName": "Spatial strength",
+      "type": "float",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 0.3
+    },
+    {
+      "identifier": "preserveDetail",
+      "displayName": "Preserve detail",
+      "type": "float",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 0.6
+    }
+  ],
+  "pipeline": {
+    "intermediateBuffers": [
+      {
+        "id": "temporal",
+        "scale": 1.0
+      }
+    ],
+    "passes": [
+      {
+        "passIndex": 0,
+        "fragmentShader": "temporal.frag",
+        "inputs": [
+          {
+            "type": "source_texture"
+          }
+        ],
+        "output": {
+          "type": "buffer",
+          "id": "temporal"
+        }
+      },
+      {
+        "passIndex": 1,
+        "fragmentShader": "spatial.frag",
+        "inputs": [
+          {
+            "type": "buffer",
+            "id": "temporal"
+          },
+          {
+            "type": "source_texture"
+          }
+        ],
+        "output": {
+          "type": "canvas"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,211 @@
+{
+  "id": "long_shadow",
+  "displayName": "Long Shadow",
+  "category": "artistic",
+  "keywords": [
+    "long shadow",
+    "flat design",
+    "shadow",
+    "cast shadow",
+    "icon",
+    "text",
+    "sticker",
+    "graphic"
+  ],
+  "thumbnail": "thumbnail.webp",
+  "order": 541,
+  "description": "Casts a long, straight shadow from the clip's transparency along an angle, the flat-design look, so it works best on cut-outs, text, logos and keyed or masked footage; a clip that fills the whole frame casts a rectangular streak. The clip's frame grows by 40% on every side to make room. Solid keeps the shadow at full strength to its tip; Fading fades it out along its length by Fade-out. Length and Softness are percentages of the clip's shorter side; the length is cut short if length plus softness would pass the grown margin. Fading is exponential rather than linear, so most of the fade happens early. The shadow is traced at a fixed 1024 steps, so thin shapes stay continuous over any length.",
+  "backend": "gpu",
+  "padding": 0.4,
+  "nextFeatures": [
+    "layout:padding",
+    "buffer:float"
+  ],
+  "parameters": [
+    {
+      "identifier": "angle",
+      "displayName": "Angle (0 right, 90 down)",
+      "type": "float",
+      "minValue": -180,
+      "maxValue": 180,
+      "defaultValue": 45
+    },
+    {
+      "identifier": "shadowLength",
+      "displayName": "Length",
+      "type": "float",
+      "minValue": 0,
+      "maxValue": 40,
+      "defaultValue": 25
+    },
+    {
+      "identifier": "style",
+      "displayName": "Style",
+      "type": "choice",
+      "options": [
+        "Solid",
+        "Fading"
+      ],
+      "defaultValue": 1
+    },
+    {
+      "identifier": "fadeOut",
+      "displayName": "Fade-out",
+      "type": "float",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 0.8
+    },
+    {
+      "identifier": "softness",
+      "displayName": "Softness",
+      "type": "float",
+      "minValue": 0,
+      "maxValue": 4,
+      "defaultValue": 0
+    },
+    {
+      "identifier": "shadowColor",
+      "displayName": "Colour",
+      "type": "color",
+      "defaultValue": "#000000"
+    },
+    {
+      "identifier": "opacity",
+      "displayName": "Opacity",
+      "type": "float",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 0.5
+    }
+  ],
+  "pipeline": {
+    "intermediateBuffers": [
+      {
+        "id": "a",
+        "scale": 1.0,
+        "format": "rgba16f"
+      },
+      {
+        "id": "b",
+        "scale": 1.0,
+        "format": "rgba16f"
+      }
+    ],
+    "passes": [
+      {
+        "passIndex": 0,
+        "fragmentShader": "march0.frag",
+        "inputs": [
+          {
+            "type": "source_texture"
+          }
+        ],
+        "output": {
+          "type": "buffer",
+          "id": "a"
+        }
+      },
+      {
+        "passIndex": 1,
+        "fragmentShader": "march1.frag",
+        "inputs": [
+          {
+            "type": "buffer",
+            "id": "a"
+          }
+        ],
+        "output": {
+          "type": "buffer",
+          "id": "b"
+        }
+      },
+      {
+        "passIndex": 2,
+        "fragmentShader": "march2.frag",
+        "inputs": [
+          {
+            "type": "buffer",
+            "id": "b"
+          }
+        ],
+        "output": {
+          "type": "buffer",
+          "id": "a"
+        }
+      },
+      {
+        "passIndex": 3,
+        "fragmentShader": "march3.frag",
+        "inputs": [
+          {
+            "type": "buffer",
+            "id": "a"
+          }
+        ],
+        "output": {
+          "type": "buffer",
+          "id": "b"
+        }
+      },
+      {
+        "passIndex": 4,
+        "fragmentShader": "march4.frag",
+        "inputs": [
+          {
+            "type": "buffer",
+            "id": "b"
+          }
+        ],
+        "output": {
+          "type": "buffer",
+          "id": "a"
+        }
+      },
+      {
+        "passIndex": 5,
+        "fragmentShader": "blur_h.frag",
+        "inputs": [
+          {
+            "type": "buffer",
+            "id": "a"
+          }
+        ],
+        "output": {
+          "type": "buffer",
+          "id": "b"
+        }
+      },
+      {
+        "passIndex": 6,
+        "fragmentShader": "blur_v.frag",
+        "inputs": [
+          {
+            "type": "buffer",
+            "id": "b"
+          }
+        ],
+        "output": {
+          "type": "buffer",
+          "id": "a"
+        }
+      },
+      {
+        "passIndex": 7,
+        "fragmentShader": "composite.frag",
+        "inputs": [
+          {
+            "type": "buffer",
+            "id": "a"
+          },
+          {
+            "type": "source_texture"
+          }
+        ],
+        "output": {
+          "type": "canvas"
+        }
+      }
+    ]
+  }
+}

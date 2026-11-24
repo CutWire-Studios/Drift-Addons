@@ -23,3 +23,4 @@ effect and template thumbnails from; `bases.json` says which effect uses which.
 | `tulips.jpg` | [Colorful tulip bouquets (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Colorful_tulip_bouquets_(Unsplash).jpg) | John-Mark Kuznietsov mrrrk_smith | CC0 |
 | `walker.jpg` | [Man carrying skateboard (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Man_carrying_skateboard_(Unsplash).jpg) | Brooke Cagle brookecagle | CC0 |
 | `vintage-car.jpg` | [Yellow vintage car Havana (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Yellow_vintage_car_Havana_(Unsplash).jpg) | Wolf Schram wolfbroadcast | CC0 |
+| `shadow-subject.png` | Generated for this repo (flat shapes on transparency, used to show shadow effects) | CutWire | own work |

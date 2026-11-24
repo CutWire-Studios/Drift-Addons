@@ -1,0 +1,105 @@
+{
+  "id": "light_wrap",
+  "displayName": "Light Wrap",
+  "category": "background",
+  "keywords": ["light wrap", "spill", "composite", "chroma key", "matte", "edge", "blend", "background", "green screen", "integrate"],
+  "thumbnail": "thumbnail.webp",
+  "order": 410,
+  "description": "Lets the light of the scene behind a keyed or matted subject bleed over the subject's edges, so a cut-out sits in its background instead of looking pasted on. Pick the track the background lives on as Background track; the effect reads the picture that track produces. Put it after the key or mask. It uses the clip's own transparency to find the edge, and it assumes the clip fills the frame, so that its picture lines up with the canvas: a clip that has been scaled or moved will pick up the wrong part of the background. With no Background track chosen (or an empty one) the clip is passed through unchanged. The subject's own transparency is never changed.",
+  "backend": "gpu",
+  "nextFeatures": [
+    "param:track"
+  ],
+  "parameters": [
+    {
+      "identifier": "background",
+      "displayName": "Background track",
+      "type": "track"
+    },
+    {
+      "identifier": "wrapWidth",
+      "displayName": "Wrap width (% of the short side)",
+      "type": "float",
+      "minValue": 0.2,
+      "maxValue": 10,
+      "defaultValue": 3
+    },
+    {
+      "identifier": "intensity",
+      "displayName": "Intensity",
+      "type": "float",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 0.7
+    },
+    {
+      "identifier": "backgroundBlur",
+      "displayName": "Background blur (% of the short side)",
+      "type": "float",
+      "minValue": 0,
+      "maxValue": 20,
+      "defaultValue": 6
+    },
+    {
+      "identifier": "blendMode",
+      "displayName": "Blend",
+      "type": "choice",
+      "options": ["Screen", "Add", "Soft light", "Normal mix"],
+      "defaultValue": 0
+    },
+    {
+      "identifier": "wrapSaturation",
+      "displayName": "Wrap saturation",
+      "type": "float",
+      "minValue": 0,
+      "maxValue": 2,
+      "defaultValue": 1
+    },
+    {
+      "identifier": "lumaMatch",
+      "displayName": "Luma match",
+      "type": "bool",
+      "defaultValue": 0
+    }
+  ],
+  "pipeline": {
+    "intermediateBuffers": [
+      {"id": "bgH", "scale": 1.0},
+      {"id": "bgV", "scale": 1.0},
+      {"id": "aH", "scale": 1.0},
+      {"id": "aV", "scale": 1.0}
+    ],
+    "passes": [
+      {
+        "passIndex": 0,
+        "fragmentShader": "bg_h.frag",
+        "inputs": [{"type": "source_texture"}],
+        "output": {"type": "buffer", "id": "bgH"}
+      },
+      {
+        "passIndex": 1,
+        "fragmentShader": "bg_v.frag",
+        "inputs": [{"type": "buffer", "id": "bgH"}],
+        "output": {"type": "buffer", "id": "bgV"}
+      },
+      {
+        "passIndex": 2,
+        "fragmentShader": "alpha_h.frag",
+        "inputs": [{"type": "source_texture"}],
+        "output": {"type": "buffer", "id": "aH"}
+      },
+      {
+        "passIndex": 3,
+        "fragmentShader": "alpha_v.frag",
+        "inputs": [{"type": "buffer", "id": "aH"}],
+        "output": {"type": "buffer", "id": "aV"}
+      },
+      {
+        "passIndex": 4,
+        "fragmentShader": "composite.frag",
+        "inputs": [{"type": "buffer", "id": "bgV"}, {"type": "source_texture"}, {"type": "buffer", "id": "aV"}],
+        "output": {"type": "canvas"}
+      }
+    ]
+  }
+}

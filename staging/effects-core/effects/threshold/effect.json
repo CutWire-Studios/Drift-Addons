@@ -1,0 +1,87 @@
+{
+  "id": "threshold",
+  "displayName": "Threshold",
+  "category": "color",
+  "thumbnail": "thumbnail.webp",
+  "order": 1020,
+  "keywords": [
+    "threshold",
+    "black and white",
+    "bitmap",
+    "high contrast",
+    "two tone",
+    "lineart",
+    "dither"
+  ],
+  "description": "Turns the picture into two colours by comparing luminance with a threshold. Pick any dark and light colour, soften the cut, add noise dither to break up banding, invert, or blend some of the original colour back in. Alpha is preserved.",
+  "backend": "gpu",
+  "parameters": [
+    {
+      "identifier": "threshold",
+      "displayName": "Threshold",
+      "type": "float",
+      "defaultValue": 0.5,
+      "minValue": 0,
+      "maxValue": 1
+    },
+    {
+      "identifier": "softness",
+      "displayName": "Softness",
+      "type": "float",
+      "defaultValue": 0.0,
+      "minValue": 0,
+      "maxValue": 0.5
+    },
+    {
+      "identifier": "darkColor",
+      "displayName": "Dark Color",
+      "type": "color",
+      "defaultValue": "#000000"
+    },
+    {
+      "identifier": "lightColor",
+      "displayName": "Light Color",
+      "type": "color",
+      "defaultValue": "#ffffff"
+    },
+    {
+      "identifier": "dither",
+      "displayName": "Noise Dither",
+      "type": "float",
+      "defaultValue": 0,
+      "minValue": 0,
+      "maxValue": 1
+    },
+    {
+      "identifier": "invert",
+      "displayName": "Invert",
+      "type": "bool",
+      "defaultValue": 0
+    },
+    {
+      "identifier": "keepOriginal",
+      "displayName": "Keep Original Colors",
+      "type": "float",
+      "defaultValue": 0,
+      "minValue": 0,
+      "maxValue": 1
+    }
+  ],
+  "pipeline": {
+    "intermediateBuffers": [],
+    "passes": [
+      {
+        "passIndex": 0,
+        "fragmentShader": "main.frag",
+        "inputs": [
+          {
+            "type": "source_texture"
+          }
+        ],
+        "output": {
+          "type": "canvas"
+        }
+      }
+    ]
+  }
+}
