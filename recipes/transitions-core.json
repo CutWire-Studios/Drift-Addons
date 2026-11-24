@@ -6,7 +6,7 @@
   "details": "GPU transition shaders: fades, wipes, slides, zooms, distortions, page turn, cube flip, energy burst, prism wipe, plus the gl-transitions collection — glitch, warp, kaleidoscope, film burn, water drop and more. Package id: transitions.core. 1.4.0: Morph Cut, an optical-flow warp that hides jump cuts in talking-head footage.",
   "author": "CutWire",
   "license": "GPL-3.0 AND MIT",
-  "minAppVersion": "0.9.4",
+  "minAppVersion": "0.9.3",
   "source": "../staging/transitions-core",
   "provides": [
     {

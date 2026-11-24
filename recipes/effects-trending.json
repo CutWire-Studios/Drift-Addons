@@ -6,7 +6,7 @@
   "details": "Short-form GPU looks plus 23 beat-synced effect templates: sparkle, halation, beat shake, kaleidoscope, lightning, cutout stacks, clones. New: Anamorphic Streak, Camera Punch, Speed Streaks, Clone Parade, Move Subject (keyframe a masked subject's offset, spin, scale and squash with shadow and smeared-in background), Light Leak patterns (film leak, corner burn, side band), and Time effects: Feedback, Trails, Time Echo, Frame Delay, Slit Scan. 1.4.1: Motion Trail is now Directional Smear, and the look-alike effects say how they differ from Motion Blur. Package ids: effects.trending. 1.5.0: Drop Shadow and Long Shadow (they draw past the clip frame, so Drift 0.9.4 or later), Confetti, Embers, Fireflies, Dust Motes, Bubbles, Fog, Solarize, Cartoon and Cinematic Bars.",
   "author": "CutWire",
   "license": "GPL-3.0",
-  "minAppVersion": "0.9.5",
+  "minAppVersion": "0.9.3",
   "source": "../staging/effects-trending",
   "provides": [
     {
