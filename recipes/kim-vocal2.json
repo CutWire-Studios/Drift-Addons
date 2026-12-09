@@ -1,0 +1,18 @@
+{
+  "id": "kim.vocal2",
+  "version": "1.0.0",
+  "name": "Voice Isolation",
+  "description": "Splits a clip into the voice and the backing track so either one can be kept. Used by Isolate voice.",
+  "details": "UVR Kim Vocal 2, an MDX-Net vocal separator in ONNX. Used by Isolate voice. Package id: kim.vocal2.",
+  "author": "CutWire",
+  "license": "Apache-2.0",
+  "minAppVersion": "1.1.0",
+  "source": "../staging/kim-vocal2",
+  "provides": [
+    {
+      "kind": "stem-model",
+      "root": "models/kim-vocal-2"
+    }
+  ],
+  "zstdLevel": 3
+}
