@@ -1,0 +1,18 @@
+{
+  "id": "demucs.htdemucs",
+  "version": "1.0.0",
+  "name": "Four-Stem Separation",
+  "description": "Splits a music track into separate drums, bass, other and vocals tracks.",
+  "details": "HTDemucs v4 (Hybrid Transformer Demucs) in ONNX, 44.1 kHz stereo. Used by Separate Stems. Package id: demucs.htdemucs.",
+  "author": "CutWire",
+  "license": "MIT",
+  "minAppVersion": "0.7.0",
+  "source": "../staging/htdemucs",
+  "provides": [
+    {
+      "kind": "demucs-model",
+      "root": "models/htdemucs"
+    }
+  ],
+  "zstdLevel": 3
+}
