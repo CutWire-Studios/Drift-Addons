@@ -1,0 +1,3 @@
+UVR Kim Vocal 2 (MDX-Net)
+Licensed under the Apache License, Version 2.0.
+Source: https://huggingface.co/diarizeapp/uvr-kim-vocal-2 (Kim_Vocal_2.fp16.onnx)

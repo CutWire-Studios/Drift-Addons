@@ -6,7 +6,7 @@
   "details": "UVR Kim Vocal 2, an MDX-Net vocal separator in ONNX. Used by Isolate voice. Package id: kim.vocal2.",
   "author": "CutWire",
   "license": "Apache-2.0",
-  "minAppVersion": "1.1.0",
+  "minAppVersion": "1.0.0",
   "source": "../staging/kim-vocal2",
   "provides": [
     {

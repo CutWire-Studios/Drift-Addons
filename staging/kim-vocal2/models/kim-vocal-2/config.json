@@ -1,0 +1,18 @@
+{
+ "stems": [
+  "vocals",
+  "accompaniment"
+ ],
+ "sampleRate": 44100,
+ "fftSize": 7680,
+ "hop": 1024,
+ "modelBins": 3072,
+ "frames": 256,
+ "channels": 2,
+ "input": "input",
+ "outputs": [
+  "output"
+ ],
+ "compensate": 1.009,
+ "zeroBins": 3
+}
