@@ -27,6 +27,15 @@ vec4 getToColor(vec2 uv) {
     return texture(u_toTexture, vec2(uv.x, 1.0 - uv.y));
 }
 
+// Straight-alpha crossfade. Weight the premultiplied colour before dividing the coverage back
+// out, otherwise a transparent side drags the visible side's RGB towards black.
+vec4 blendStraight(vec4 a, vec4 b, float t) {
+    float oa = mix(a.a, b.a, t);
+    if (oa <= 0.0001) return vec4(0.0);
+    vec3 premul = mix(a.rgb * a.a, b.rgb * b.a, t);
+    return vec4(premul / oa, oa);
+}
+
 // --- upstream: fadegrayscale.glsl ---
 // Author: gre
 // License: MIT
@@ -41,9 +50,9 @@ vec3 grayscale (vec3 color) {
 vec4 transition (vec2 uv) {
   vec4 fc = getFromColor(uv);
   vec4 tc = getToColor(uv);
-  return mix(
-    mix(vec4(grayscale(fc.rgb), 1.0), fc, smoothstep(1.0-intensity, 0.0, progress)),
-    mix(vec4(grayscale(tc.rgb), 1.0), tc, smoothstep(    intensity, 1.0, progress)),
+  return blendStraight(
+    mix(vec4(grayscale(fc.rgb), fc.a), fc, smoothstep(1.0-intensity, 0.0, progress)),
+    mix(vec4(grayscale(tc.rgb), tc.a), tc, smoothstep(    intensity, 1.0, progress)),
     progress);
 }
 
