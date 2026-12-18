@@ -27,6 +27,15 @@ vec4 getToColor(vec2 uv) {
     return texture(u_toTexture, vec2(uv.x, 1.0 - uv.y));
 }
 
+// Straight-alpha crossfade. Weight the premultiplied colour before dividing the coverage back
+// out, otherwise a transparent side drags the visible side's RGB towards black.
+vec4 blendStraight(vec4 a, vec4 b, float t) {
+    float oa = mix(a.a, b.a, t);
+    if (oa <= 0.0001) return vec4(0.0);
+    vec3 premul = mix(a.rgb * a.a, b.rgb * b.a, t);
+    return vec4(premul / oa, oa);
+}
+
 // --- upstream: burn.glsl ---
 // Author: gre
 // License: MIT
@@ -34,9 +43,9 @@ vec4 getToColor(vec2 uv) {
 uniform vec3 color;
 
 vec4 transition (vec2 uv) {
-  return mix(
-    getFromColor(uv) + vec4(progress*color, 1.0),
-    getToColor(uv) + vec4((1.0-progress)*color, 1.0),
+  return blendStraight(
+    getFromColor(uv) + vec4(progress*color, 0.0),
+    getToColor(uv) + vec4((1.0-progress)*color, 0.0),
     progress
   );
 }

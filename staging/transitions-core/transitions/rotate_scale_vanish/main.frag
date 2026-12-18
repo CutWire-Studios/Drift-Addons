@@ -27,6 +27,15 @@ vec4 getToColor(vec2 uv) {
     return texture(u_toTexture, vec2(uv.x, 1.0 - uv.y));
 }
 
+// Straight-alpha crossfade. Weight the premultiplied colour before dividing the coverage back
+// out, otherwise a transparent side drags the visible side's RGB towards black.
+vec4 blendStraight(vec4 a, vec4 b, float t) {
+    float oa = mix(a.a, b.a, t);
+    if (oa <= 0.0001) return vec4(0.0);
+    vec3 premul = mix(a.rgb * a.a, b.rgb * b.a, t);
+    return vec4(premul / oa, oa);
+}
+
 // --- upstream: RotateScaleVanish.glsl ---
 // Author: Mark Craig
 // mrmcsoftware on github and youtube ( http://www.youtube.com/MrMcSoftware )
@@ -64,8 +73,8 @@ if ((uv2.x >= 0.0) && (uv2.x <= iResolution.x) && (uv2.y >= 0.0) && (uv2.y <= iR
 	uv2 /= iResolution;
 	col3 = ReverseEffect ? getToColor(uv2) : getFromColor(uv2);
 	}
-else { col3 = FadeInSecond ? vec4(0.0, 0.0, 0.0, 1.0) : ColorTo; }
-return((1.0 - t) * col3 + t * ColorTo); // could have used mix
+else { col3 = FadeInSecond ? vec4(0.0) : ColorTo; }
+return blendStraight(col3, ColorTo, t);
 }
 
 void main() {

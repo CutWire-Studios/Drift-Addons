@@ -27,6 +27,15 @@ vec4 getToColor(vec2 uv) {
     return texture(u_toTexture, vec2(uv.x, 1.0 - uv.y));
 }
 
+// Straight-alpha crossfade. Weight the premultiplied colour before dividing the coverage back
+// out, otherwise a transparent side drags the visible side's RGB towards black.
+vec4 blendStraight(vec4 a, vec4 b, float t) {
+    float oa = mix(a.a, b.a, t);
+    if (oa <= 0.0001) return vec4(0.0);
+    vec3 premul = mix(a.rgb * a.a, b.rgb * b.a, t);
+    return vec4(premul / oa, oa);
+}
+
 // --- upstream: Drop_Zone_Flicker.glsl ---
 // Author: bread
 // License: MIT
@@ -97,21 +106,23 @@ float frameGlitch(float f) {
 
 vec4 chromaFrom(vec2 uv, float amt) {
   vec2 o = vec2(amt, 0.0);
+  vec4 center = getFromColor(safeUv(uv));
   return vec4(
     getFromColor(safeUv(uv + o)).r,
-    getFromColor(safeUv(uv)).g,
+    center.g,
     getFromColor(safeUv(uv - o)).b,
-    1.0
+    center.a
   );
 }
 
 vec4 chromaTo(vec2 uv, float amt) {
   vec2 o = vec2(amt, 0.0);
+  vec4 center = getToColor(safeUv(uv));
   return vec4(
     getToColor(safeUv(uv - o)).r,
-    getToColor(safeUv(uv)).g,
+    center.g,
     getToColor(safeUv(uv + o)).b,
-    1.0
+    center.a
   );
 }
 
@@ -160,7 +171,7 @@ vec4 transition(vec2 uv) {
   vec4 oldClip = chromaFrom(fromUv, rgbOffset * glitch);
   vec4 newClip = chromaTo(toUv, rgbOffset * glitch);
 
-  vec4 color = mix(oldClip, newClip, localReveal);
+  vec4 color = blendStraight(oldClip, newClip, localReveal);
 
   float leftWash = (1.0 - smoothstep(0.10, 0.78, uv.x)) * glitch;
   float cyanWash = smoothstep(0.08, 0.62, uv.x) * (1.0 - smoothstep(0.86, 1.0, uv.x)) * glitch;
@@ -183,7 +194,7 @@ vec4 transition(vec2 uv) {
   float exposurePulse = (hash12(vec2(f, 12.4)) - 0.35) * 0.10 * glitch;
   color.rgb += exposurePulse;
 
-  return vec4(sat(color.r), sat(color.g), sat(color.b), 1.0);
+  return vec4(sat(color.r), sat(color.g), sat(color.b), color.a);
 }
 
 void main() {

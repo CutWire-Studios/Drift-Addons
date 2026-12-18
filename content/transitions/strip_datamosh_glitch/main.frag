@@ -27,6 +27,15 @@ vec4 getToColor(vec2 uv) {
     return texture(u_toTexture, vec2(uv.x, 1.0 - uv.y));
 }
 
+// Straight-alpha crossfade. Weight the premultiplied colour before dividing the coverage back
+// out, otherwise a transparent side drags the visible side's RGB towards black.
+vec4 blendStraight(vec4 a, vec4 b, float t) {
+    float oa = mix(a.a, b.a, t);
+    if (oa <= 0.0001) return vec4(0.0);
+    vec3 premul = mix(a.rgb * a.a, b.rgb * b.a, t);
+    return vec4(premul / oa, oa);
+}
+
 // --- upstream: StripDatamoshGlitch.glsl ---
 // Author: bread
 // License: MIT
@@ -115,21 +124,23 @@ float verticalMask(vec2 uv, float frame) {
 
 vec4 chromaFrom(vec2 uv, vec2 s) {
   uv = safeUv(uv);
+  vec4 center = getFromColor(uv);
   return vec4(
     getFromColor(safeUv(uv + s)).r,
-    getFromColor(uv).g,
+    center.g,
     getFromColor(safeUv(uv - s)).b,
-    1.0
+    center.a
   );
 }
 
 vec4 chromaTo(vec2 uv, vec2 s) {
   uv = safeUv(uv);
+  vec4 center = getToColor(uv);
   return vec4(
     getToColor(safeUv(uv - s)).r,
-    getToColor(uv).g,
+    center.g,
     getToColor(safeUv(uv + s)).b,
-    1.0
+    center.a
   );
 }
 
@@ -171,7 +182,7 @@ vec4 transition(vec2 uv) {
   vec2 fromUv = distortUv(uv,  1.0, b, h, v, frame);
   vec2 toUv   = distortUv(uv, -1.0, b, h, v, frame);
 
-  vec4 color = mix(
+  vec4 color = blendStraight(
     chromaFrom(fromUv, split),
     chromaTo(toUv, split),
     reveal
@@ -183,13 +194,13 @@ vec4 transition(vec2 uv) {
   smearUv.y += (hash(vec2(row, frame + 31.0)) - 0.5) * 0.045 * b * h;
 
   float sliceReveal = smoothstep(0.28, 0.78, progress + (rowRnd - 0.5) * 0.22);
-  vec4 sliceColor = mix(
+  vec4 sliceColor = blendStraight(
     chromaFrom(smearUv, split * 1.65),
     chromaTo(smearUv - vec2((rowRnd - 0.5) * 0.18 * b, 0.0), split * 1.65),
     sliceReveal
   );
 
-  color = mix(color, sliceColor, h * b * residue);
+  color = blendStraight(color, sliceColor, h * b * residue);
 
   // Thin scan sparks and broken white lines, like the reference clip's bright horizontal noise.
   float hairLine = stripeY(uv, 190.0, frame + 55.0, 0.002, 0.012);
@@ -210,7 +221,7 @@ vec4 transition(vec2 uv) {
   float strobe = step(0.78, hash(vec2(frame, 3.14))) * pow(b, 1.65);
   color.rgb += vec3(strobe * flashAmount);
 
-  return vec4(clamp(color.rgb, vec3(0.0), vec3(1.0)), 1.0);
+  return vec4(clamp(color.rgb, vec3(0.0), vec3(1.0)), color.a);
 }
 
 void main() {

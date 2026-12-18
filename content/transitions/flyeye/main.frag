@@ -27,6 +27,15 @@ vec4 getToColor(vec2 uv) {
     return texture(u_toTexture, vec2(uv.x, 1.0 - uv.y));
 }
 
+// Straight-alpha crossfade. Weight the premultiplied colour before dividing the coverage back
+// out, otherwise a transparent side drags the visible side's RGB towards black.
+vec4 blendStraight(vec4 a, vec4 b, float t) {
+    float oa = mix(a.a, b.a, t);
+    if (oa <= 0.0001) return vec4(0.0);
+    vec3 premul = mix(a.rgb * a.a, b.rgb * b.a, t);
+    return vec4(premul / oa, oa);
+}
+
 // --- upstream: flyeye.glsl ---
 // Author: gre
 // License: MIT
@@ -43,8 +52,8 @@ vec4 transition(vec2 p) {
     getFromColor(p + progress*disp*(1.0 - colorSeparation)).r,
     getFromColor(p + progress*disp).g,
     getFromColor(p + progress*disp*(1.0 + colorSeparation)).b,
-    1.0);
-  return texTo*progress + texFrom*inv;
+    getFromColor(p + progress*disp).a);
+  return blendStraight(texFrom, texTo, progress);
 }
 
 void main() {

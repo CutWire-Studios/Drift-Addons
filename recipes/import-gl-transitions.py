@@ -365,6 +365,20 @@ void main() {
 }
 """
 
+# Upstream assumes opaque, full-frame inputs. Drift promotes each clip into a transparent
+# full-canvas layer, so crossfades must weight colour by coverage before dividing the coverage
+# back out.
+BLEND_STRAIGHT_GLSL = """
+// Straight-alpha crossfade. Weight the premultiplied colour before dividing the coverage back
+// out, otherwise a transparent side drags the visible side's RGB towards black.
+vec4 blendStraight(vec4 a, vec4 b, float t) {
+    float oa = mix(a.a, b.a, t);
+    if (oa <= 0.0001) return vec4(0.0);
+    vec3 premul = mix(a.rgb * a.a, b.rgb * b.a, t);
+    return vec4(premul / oa, oa);
+}
+"""
+
 
 def convert(path, over, order):
     stem = path.stem
@@ -391,6 +405,8 @@ def convert(path, over, order):
         fail(f"{stem}: generated id '{pkg_id}' collides with a frozen project-format id")
 
     parts = [PREAMBLE]
+    if "blendStraight(" in body:
+        parts.append(BLEND_STRAIGHT_GLSL)
     if header:
         parts.append(f"\n// --- upstream: {path.name} ---\n{header}\n")
     if glsl_params:
