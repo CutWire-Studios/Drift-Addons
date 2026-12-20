@@ -49,10 +49,14 @@ vec3 rgb2hsv(vec3 c) {
 }
 
 vec4 transition(vec2 uv) {
-  vec3 a = rgb2hsv(getFromColor(uv).rgb);
-  vec3 b = rgb2hsv(getToColor(uv).rgb);
-  vec3 m = mix(a, b, progress);
-  return vec4(hsv2rgb(m), 1.0);
+  vec4 from = getFromColor(uv);
+  vec4 to = getToColor(uv);
+  float wa = (1.0 - progress) * from.a;
+  float wb = progress * to.a;
+  // Weight the hue mix by coverage so a transparent side does not darken it.
+  vec3 m = mix(rgb2hsv(from.rgb), rgb2hsv(to.rgb),
+               wa + wb > 0.0 ? wb / (wa + wb) : 0.0);
+  return vec4(hsv2rgb(m), wa + wb);
 }
 
 void main() {

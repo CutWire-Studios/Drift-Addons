@@ -59,10 +59,11 @@ vec4 transition(vec2 uv) {
     float currentProg = progress / pause;
     float a = 1.0;
     if (getDelta(uv) < dividerWidth) { a = 1.0 - currentProg; }
-    return mix(vec4(0.0, 0.0, 0.0, 1.0), getFromColor(uv), a);
+    vec4 from = getFromColor(uv);
+    return vec4(mix(vec3(0.0), from.rgb, a), from.a);
   } else if (progress < 1.0 - pause) {
     if (getDelta(uv) < dividerWidth) {
-      return vec4(0.0, 0.0, 0.0, 1.0);
+      return vec4(0.0, 0.0, 0.0, max(getFromColor(uv).a, getToColor(uv).a));
     }
     float currentProg = (progress - pause) / (1.0 - pause * 2.0);
     vec2 rectanglePos = floor(vec2(size) * uv);
@@ -76,12 +77,14 @@ vec4 transition(vec2 uv) {
     vec4 a = getFromColor(p);
     vec4 b = getToColor(p);
     float s = step(abs(float(size.x) * (uv.x - delta) - 0.5), abs(cp - 0.5));
-    return vec4(mix(b, a, step(cp, 0.5)).rgb * s, 1.0);
+    vec4 c = mix(b, a, step(cp, 0.5));
+    return vec4(c.rgb, c.a * s);
   } else {
     float currentProg = (progress - 1.0 + pause) / pause;
     float a = 1.0;
     if (getDelta(uv) < dividerWidth) { a = currentProg; }
-    return mix(vec4(0.0, 0.0, 0.0, 1.0), getToColor(uv), a);
+    vec4 to = getToColor(uv);
+    return vec4(mix(vec3(0.0), to.rgb, a), to.a);
   }
 }
 

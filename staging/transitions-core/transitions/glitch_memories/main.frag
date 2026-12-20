@@ -27,6 +27,15 @@ vec4 getToColor(vec2 uv) {
     return texture(u_toTexture, vec2(uv.x, 1.0 - uv.y));
 }
 
+// Straight-alpha crossfade. Weight the premultiplied colour before dividing the coverage back
+// out, otherwise a transparent side drags the visible side's RGB towards black.
+vec4 blendStraight(vec4 a, vec4 b, float t) {
+    float oa = mix(a.a, b.a, t);
+    if (oa <= 0.0001) return vec4(0.0);
+    vec3 premul = mix(a.rgb * a.a, b.rgb * b.a, t);
+    return vec4(premul / oa, oa);
+}
+
 // --- upstream: GlitchMemories.glsl ---
 // Author: Gunnar Roth
 // based on work from natewave
@@ -41,7 +50,11 @@ vec4 transition(vec2 p) {
   vec2 green = p + dist * .3;
   vec2 blue = p + dist * .5;
 
-  return vec4(mix(getFromColor(red), getToColor(red), progress).r,mix(getFromColor(green), getToColor(green), progress).g,mix(getFromColor(blue), getToColor(blue), progress).b,1.0);
+  vec4 redMix = blendStraight(getFromColor(red), getToColor(red), progress);
+  vec4 greenMix = blendStraight(getFromColor(green), getToColor(green), progress);
+  vec4 blueMix = blendStraight(getFromColor(blue), getToColor(blue), progress);
+  // Alpha follows the green sample, the central one of the three chromatic offsets.
+  return vec4(redMix.r, greenMix.g, blueMix.b, greenMix.a);
 }
 
 void main() {
