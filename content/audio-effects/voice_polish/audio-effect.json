@@ -1,0 +1,48 @@
+{
+  "id": "voice.polish",
+  "displayName": "Voice Polish",
+  "category": "voice",
+  "icon": "mic",
+  "order": 160,
+  "backend": "juce",
+  "processor": "graph",
+  "prerollMs": 450,
+  "parameters": [
+    { "identifier": "amount", "displayName": "Amount", "type": "float", "minValue": 0, "maxValue": 1, "defaultValue": 0.5 },
+    { "identifier": "hp_freq", "displayName": "Rumble Cut", "type": "float", "minValue": 50, "maxValue": 200, "defaultValue": 80, "advanced": true, "unit": "Hz" },
+    { "identifier": "deess", "displayName": "De-ess", "type": "float", "minValue": 0, "maxValue": 1, "defaultValue": 0.35, "advanced": true },
+    { "identifier": "comp_threshold", "displayName": "Compressor Threshold", "type": "float", "minValue": -40, "maxValue": -2, "defaultValue": -20, "advanced": true, "unit": "dB" },
+    { "identifier": "comp_ratio", "displayName": "Compressor Ratio", "type": "float", "minValue": 1.5, "maxValue": 12, "defaultValue": 3, "advanced": true, "unit": ":1" },
+    { "identifier": "comp_makeup", "displayName": "Make-up Gain", "type": "float", "minValue": 1, "maxValue": 4, "defaultValue": 1.2, "advanced": true, "unit": "x" },
+    { "identifier": "presence", "displayName": "Presence", "type": "float", "minValue": 0, "maxValue": 6, "defaultValue": 1.5, "advanced": true, "unit": "dB" }
+  ],
+  "presets": [
+    { "id": "natural", "displayName": "Natural", "values": { "amount": 0.5, "hp_freq": 70, "deess": 0.3, "comp_threshold": -22, "comp_ratio": 2.5, "comp_makeup": 1.1, "presence": 1.0 } },
+    { "id": "podcast", "displayName": "Podcast", "values": { "amount": 0.75, "hp_freq": 90, "deess": 0.45, "comp_threshold": -24, "comp_ratio": 3.5, "comp_makeup": 1.3, "presence": 2.0 } },
+    { "id": "phone", "displayName": "Phone", "values": { "amount": 0.85, "hp_freq": 140, "deess": 0.5, "comp_threshold": -26, "comp_ratio": 3, "comp_makeup": 1.3, "presence": 3.5 } }
+  ],
+  "graph": {
+    "version": 1,
+    "chain": [
+      {
+        "id": "polish",
+        "type": "split",
+        "mode": "parallel",
+        "crossfade": true,
+        "blend": { "param": "amount" },
+        "lanes": [
+          { "chain": [] },
+          {
+            "chain": [
+              { "id": "hp", "type": "filter", "knobs": { "mode": 1, "cutoff": { "param": "hp_freq" }, "resonance": 0.707 } },
+              { "id": "comp", "type": "classic.compressor", "knobs": { "threshold": { "param": "comp_threshold" }, "ratio": { "param": "comp_ratio" }, "attack": 15, "release": 200, "makeup": { "param": "comp_makeup" } } },
+              { "id": "ess", "type": "classic.deesser", "knobs": { "intensity": { "param": "deess" }, "amount": 0.5, "frequency": 0.5 } },
+              { "id": "eq", "type": "classic.eq3", "knobs": { "low": 0, "mid": 0, "high": { "param": "presence" } } }
+            ]
+          }
+        ]
+      },
+      { "id": "safe", "type": "classic.limiter", "knobs": { "drive": 1, "ceiling": 1 } }
+    ]
+  }
+}

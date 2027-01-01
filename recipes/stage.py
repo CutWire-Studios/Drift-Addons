@@ -527,7 +527,8 @@ def main() -> None:
         staged = stage_packages("transitions-core", "transitions", args.transitions_dir)
         _merge_content_packages(staged, "transitions")
     if "audio-effects" in args.targets:
-        stage_packages("audio-effects-core", "audio-effects", args.audio_effects_dir)
+        staged = stage_packages("audio-effects-core", "audio-effects", args.audio_effects_dir)
+        _merge_content_packages(staged, "audio-effects")
     if "denoise" in args.targets:
         stage_denoise(args.denoise_dir)
     if "looks-essentials" in args.targets:
